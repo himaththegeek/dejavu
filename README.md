@@ -19,7 +19,7 @@ Soak-aware APT upgrades for Debian and Ubuntu, with health checks, verified `.de
 ## Installation
 
 ```bash
-git clone <repo-url> dejavu
+git clone https://github.com/himaththegeek/dejavu.git
 cd dejavu
 sudo ./scripts/install.sh
 ```
@@ -98,30 +98,30 @@ Add `-v` / `--verbose` before any subcommand to print log lines to the terminal.
 
 ### Daily Use
 
-| Command | Root | What it does |
-| --- | --- | --- |
-| `dejavu plan` | Yes | Updates APT lists and shows upgradable packages, soak age, tags, and decisions (`-n 0` for all). |
-| `dejavu search` | Yes | Interactive fuzzy search over upgradable packages with `fzf`. |
-| `dejavu run` | Yes | Runs the upgrade pipeline. Flags: `--dry-run`, `--only pkg1,pkg2`, `--no-backup`, `--force`, `--no-notify`. |
-| `dejavu next-run` | No | Shows `dejavu.timer` status, next trigger time, and maintenance window (use `sudo` to read `0600` config). |
-| `dejavu edit` | Yes | Edits `config.toml` in a temporary `0600` file and validates TOML before replacing the live file. |
+| Command           | Root | What it does                                                                                                |
+| ----------------- | ---- | ----------------------------------------------------------------------------------------------------------- |
+| `dejavu plan`     | Yes  | Updates APT lists and shows upgradable packages, soak age, tags, and decisions (`-n 0` for all).            |
+| `dejavu search`   | Yes  | Interactive fuzzy search over upgradable packages with `fzf`.                                               |
+| `dejavu run`      | Yes  | Runs the upgrade pipeline. Flags: `--dry-run`, `--only pkg1,pkg2`, `--no-backup`, `--force`, `--no-notify`. |
+| `dejavu next-run` | No   | Shows `dejavu.timer` status, next trigger time, and maintenance window (use `sudo` to read `0600` config).  |
+| `dejavu edit`     | Yes  | Edits `config.toml` in a temporary `0600` file and validates TOML before replacing the live file.           |
 
 ### Operations and Recovery
 
-| Command | Root | What it does |
-| --- | --- | --- |
-| `dejavu doctor` | Yes | Checks config, file permissions, dependencies, systemd units, free disk space, and quarantine state. |
-| `dejavu status` | Yes | Shows timer, window, last run, reboot/restart status, quarantine count, backups, and notification state. |
-| `dejavu check` | Yes | Runs configured health checks immediately. |
-| `dejavu rollback` | Yes | Rolls back the latest run (or `--run-id <id>`, optionally `--only pkg1,pkg2`). |
-| `dejavu backups` | Yes | Lists saved `.deb` backup generations and disk usage. |
-| `dejavu prune` | Yes | Removes older backup generations (`-k <keep>`, `--dry-run`, `-l` to list). |
-| `dejavu quarantine` | Yes | Lists quarantined versions, or clears them with `--clear <pkg>` or `--clear-all`. |
-| `dejavu postboot` | Yes | Runs post-reboot verification and rolls back recent failed runs. |
-| `dejavu history` | Yes | Shows recent upgrade runs (`-n <limit>`). |
-| `dejavu restarts` | No | Checks `/var/run/reboot-required` and systemd services still mapping deleted `.so` libraries. |
-| `dejavu notify-test` | Yes | Sends a test message to Discord. |
-| `dejavu paths` | Yes | Prints resolved paths for config, database, backups, lock file, and log file. |
+| Command              | Root | What it does                                                                                             |
+| -------------------- | ---- | -------------------------------------------------------------------------------------------------------- |
+| `dejavu doctor`      | Yes  | Checks config, file permissions, dependencies, systemd units, free disk space, and quarantine state.     |
+| `dejavu status`      | Yes  | Shows timer, window, last run, reboot/restart status, quarantine count, backups, and notification state. |
+| `dejavu check`       | Yes  | Runs configured health checks immediately.                                                               |
+| `dejavu rollback`    | Yes  | Rolls back the latest run (or `--run-id <id>`, optionally `--only pkg1,pkg2`).                           |
+| `dejavu backups`     | Yes  | Lists saved `.deb` backup generations and disk usage.                                                    |
+| `dejavu prune`       | Yes  | Removes older backup generations (`-k <keep>`, `--dry-run`, `-l` to list).                               |
+| `dejavu quarantine`  | Yes  | Lists quarantined versions, or clears them with `--clear <pkg>` or `--clear-all`.                        |
+| `dejavu postboot`    | Yes  | Runs post-reboot verification and rolls back recent failed runs.                                         |
+| `dejavu history`     | Yes  | Shows recent upgrade runs (`-n <limit>`).                                                                |
+| `dejavu restarts`    | No   | Checks `/var/run/reboot-required` and systemd services still mapping deleted `.so` libraries.            |
+| `dejavu notify-test` | Yes  | Sends a test message to Discord.                                                                         |
+| `dejavu paths`       | Yes  | Prints resolved paths for config, database, backups, lock file, and log file.                            |
 
 ## Configuration
 
