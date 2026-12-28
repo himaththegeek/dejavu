@@ -1,0 +1,59 @@
+# dejavu config. The install script copies this to /etc/dejavu/config.toml.
+# It can hold a secret (the Discord webhook), so keep it private: chmod 600
+# TOML rule: plain settings first, then [tags] and [[checks]] at the very bottom.
+
+# --- soak: days a new version must be known before it installs ---
+security_soak_days = 0
+other_soak_days = 3
+
+# --- package exclusions (glob patterns never upgraded automatically) ---
+# exclude = ["docker-*", "postgresql-*", "nvidia-*"]
+
+# --- pre-upgrade disk space guard (MB). Set to 0 to disable ---
+min_free_disk_mb = 500
+
+# --- maintenance window. Leave all three out for "any time" ---
+# window_days = ["sat", "sun"]   # mon tue wed thu fri sat sun. Empty = every day
+# window_start = "02:00"
+# window_end = "05:00"           # a window like 22:00 to 04:00 also works
+
+# --- backups, used for rollback ---
+backup = true
+# backup_only = ["linux-image-*", "nginx", "openssh-server"]   # only these get a backup
+backup_keep = 1                  # keep this many old backup runs (older .debs are auto-removed; 0 = keep all)
+auto_rollback = true
+
+# --- reboot. Leave off until you trust the post-boot check ---
+auto_reboot = false
+
+# --- notifications. Without a webhook there are none, only the log file ---
+# discord_webhook = "https://discord.com/api/webhooks/ID/TOKEN"
+notify_on_scan = true            # also send a Discord summary when a scan finds nothing to install
+
+# --- logging. log_file = "" turns the log file off ---
+log_file = "/var/log/dejavu/dejavu.log"
+log_level = "info"   # debug, info, warning or error
+
+# --- paths (defaults) ---
+# lock_path = "/run/dejavu.lock"
+# db_path = "/var/lib/dejavu/state.db"
+# backup_dir = "/var/lib/dejavu/debs"
+
+# --- tags shown in the plan table. A [tags] table replaces the default list ---
+[tags]
+"libc6" = "CORE"
+"systemd" = "CORE"
+"dbus" = "CORE"
+"openssh-server" = "SSH"
+
+# --- health checks. Types: systemd, http, tcp, command ---
+# [[checks]]
+# name = "ssh service"
+# type = "systemd"
+# unit = "ssh"
+#
+# [[checks]]
+# name = "ssh port"
+# type = "tcp"
+# host = "127.0.0.1"
+# port = 22

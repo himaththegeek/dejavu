@@ -1,0 +1,14 @@
+[Unit]
+Description=dejavu: health checks after a reboot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/dejavu --verbose postboot
+UMask=0077
+ProtectHome=yes
+TimeoutStartSec=15min
+
+[Install]
+WantedBy=multi-user.target

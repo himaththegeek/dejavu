@@ -1,0 +1,13 @@
+[Unit]
+Description=dejavu: soak-aware apt upgrades
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/dejavu --verbose run
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+ProtectHome=yes
+TimeoutStartSec=6h
