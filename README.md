@@ -33,6 +33,8 @@ The installer:
 
 The hourly timer is enabled but **not started** until you review your config.
 
+![dejavu installer output](docs/images/install.png)
+
 ## First-Time Setup
 
 1. Edit the config file (validated before saving, like `visudo`):
@@ -91,6 +93,28 @@ When `dejavu run` executes (manually or from `dejavu.timer`):
    - Exits with code `2`.
 9. On success, prunes older backup generations (`backup_keep`), checks if a reboot or systemd service restarts are needed, sends a Discord summary (if configured), and schedules a reboot if `auto_reboot = true`.
 10. After a reboot, `dejavu-postboot.service` runs `dejavu postboot`. If health checks fail for a run from the last 24 hours, it quarantines and rolls back automatically.
+
+## Screenshots
+
+### Plan (`dejavu plan`)
+
+![dejavu plan showing upgradable packages, soak age, and install decisions](docs/images/plan.png)
+
+### Live Upgrade and Restart Detection (`dejavu run`)
+
+![dejavu run saving backups and streaming APT progress](docs/images/run.png)
+
+![dejavu run completion with reboot and outdated library detection](docs/images/run1.png)
+
+### System Status and Preflight (`dejavu status`, `dejavu doctor`)
+
+![dejavu status overview](docs/images/status.png)
+
+![dejavu doctor preflight check](docs/images/doctor.png)
+
+### Interactive Search (`dejavu search`)
+
+![dejavu search interactive fzf picker](docs/images/search.png)
 
 ## Commands
 
