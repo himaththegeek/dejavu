@@ -218,6 +218,27 @@ Exit codes:
 - `1`: Config, permission, lock, disk space, APT, or pre-upgrade check error.
 - `2`: Post-upgrade or post-boot health checks failed.
 
+## Updating
+
+Pull the latest changes and re-run the installer from your cloned repo:
+
+```bash
+cd dejavu
+git pull
+sudo ./scripts/install.sh
+sudo dejavu doctor
+```
+
+`install.sh` keeps your existing `/etc/dejavu/config.toml`, SQLite state, and `.deb` backups intact while updating the Python package and systemd units.
+
+For a quick Python-only update when systemd units have not changed:
+
+```bash
+cd dejavu
+git pull
+sudo /opt/dejavu/venv/bin/pip install --no-cache-dir --upgrade --force-reinstall .
+```
+
 ## Uninstallation
 
 ```bash
