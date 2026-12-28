@@ -96,7 +96,8 @@ step "2/6" "Installing system packages"
 run_step "Updating APT package lists" env DEBIAN_FRONTEND=noninteractive apt-get update
 run_step "Installing python3-venv, python3-apt, dpkg-repack" \
     env DEBIAN_FRONTEND=noninteractive apt-get install -y python3-venv python3-apt dpkg-repack
-if apt-cache show update-notifier-common >/dev/null 2>&1; then
+UNC_CANDIDATE="$(apt-cache policy update-notifier-common 2>/dev/null | awk '/Candidate:/ {print $2}')"
+if [ -n "$UNC_CANDIDATE" ] && [ "$UNC_CANDIDATE" != "(none)" ]; then
     if run_step "Installing update-notifier-common" \
         env DEBIAN_FRONTEND=noninteractive apt-get install -y update-notifier-common; then
         :
