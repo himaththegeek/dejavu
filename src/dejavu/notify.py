@@ -58,7 +58,7 @@ def build_payload(title, status, text, packages=None, host=None, extra_fields=No
         "fields": fields,
         "timestamp": timestamp,
     }
-    return {"username": "dejavu", "embeds": [embed]}
+    return {"embeds": [embed]}
 
 
 def send_discord(webhook, payload):

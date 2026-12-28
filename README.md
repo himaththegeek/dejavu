@@ -236,4 +236,4 @@ PYTHONPATH=src .venv/bin/python -m pytest -v
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT (see [LICENSE](LICENSE)).

@@ -96,11 +96,15 @@ step "2/6" "Installing system packages"
 run_step "Updating APT package lists" env DEBIAN_FRONTEND=noninteractive apt-get update
 run_step "Installing python3-venv, python3-apt, dpkg-repack" \
     env DEBIAN_FRONTEND=noninteractive apt-get install -y python3-venv python3-apt dpkg-repack
-if run_step "Installing update-notifier-common" \
-    env DEBIAN_FRONTEND=noninteractive apt-get install -y update-notifier-common; then
-    :
+if apt-cache show update-notifier-common >/dev/null 2>&1; then
+    if run_step "Installing update-notifier-common" \
+        env DEBIAN_FRONTEND=noninteractive apt-get install -y update-notifier-common; then
+        :
+    else
+        warn "update-notifier-common failed to install; reboot-required files may not appear"
+    fi
 else
-    warn "update-notifier-common missing; reboot-required files may not appear"
+    note "update-notifier-common not in repos (normal on Debian); skipping"
 fi
 if run_step "Installing fzf (optional)" \
     env DEBIAN_FRONTEND=noninteractive apt-get install -y fzf; then

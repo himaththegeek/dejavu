@@ -1208,7 +1208,16 @@ def doctor(config_file: ConfigFile = None, as_json: JsonFlag = False):
     if os.path.isdir("/usr/lib/update-notifier") or os.path.exists("/usr/share/update-notifier/notify-reboot-required"):
         results.append({"name": "update-notifier-common", "status": "ok", "detail": "installed"})
     else:
-        results.append({"name": "update-notifier-common", "status": "warn", "detail": "missing; /var/run/reboot-required may not be created"})
+        is_ubuntu = False
+        try:
+            with open("/etc/os-release", encoding="utf-8") as f:
+                is_ubuntu = "ID=ubuntu" in f.read()
+        except OSError:
+            pass
+        if is_ubuntu:
+            results.append({"name": "update-notifier-common", "status": "warn", "detail": "missing; /var/run/reboot-required may not be created"})
+        else:
+            results.append({"name": "update-notifier-common", "status": "ok", "detail": "not needed on Debian"})
 
     if ui.fzf_available():
         results.append({"name": "fzf", "status": "ok", "detail": "installed"})
